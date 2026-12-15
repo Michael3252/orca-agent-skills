@@ -13,7 +13,7 @@ This skill helps Claude create agents clearly and efficiently: only when they ar
 ## What it covers
 
 - Setting the model and effort every time
-- Deciding whether a new agent is needed at all
+- Creating agents by position, not by task, and reusing them
 - Choosing between three ways to run an agent
 - The strengths of Opus 5.5 and Fable 5.2, by kind of work
 - Writing a short, clear brief

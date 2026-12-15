@@ -19,11 +19,28 @@ A Fable `xhigh` session that calls subagents without these settings can fill up 
 - Orca worker: pass both `--model` and `--effort`.
 - Session subagent: set both `model` and `effort` in the call.
 
-## 2. Create an agent only when it helps
+## 2. Hire for positions, not tasks
 
-- If a few searches or file reads will finish the job, do it yourself.
-- If a suitable agent is idle, give it the work first.
-- Every extra agent costs tokens, whichever way you create it.
+Create an agent for a lasting area of work, such as "server" or "editor", not for a single ticket.
+
+- Give new work to the agent that already owns that area.
+- Name agents by position. Put task IDs in branches and briefs.
+- Give each position one task at a time, and queue the rest.
+- Start each new task on a fresh branch from the latest main, unless it continues unmerged work.
+- Add a position only when the work will keep coming or must run in parallel. Every extra agent costs tokens.
+
+**Exceptions: use a fresh agent, then close it**
+
+- Independent reviews, so earlier conclusions do not bias the result. The same reviewer can check the fixes.
+- One-off work that no position owns.
+
+If a few searches or file reads will finish the job, skip the agent and do it yourself.
+
+**Replace the session, keep the position**
+
+When the conversation gets too long, or the work needs a different model or effort, ask for a short handoff note: what is done, what is left, and what to watch for. Start a new session that reads the note first.
+
+Before closing an agent, check that its work is committed and pushed, and that its findings are written down.
 
 ## 3. Choose where the agent runs
 
@@ -111,6 +128,7 @@ For a review, do not tell the agent your own conclusion.
 
 ## 6. Common mistakes
 
+- Creating a new agent for every ticket, then leaving finished agents open.
 - Giving the same file to two agents.
 - Telling an agent in a new worktree to read files that are not committed yet.
 - Putting a long brief directly on the command line. Quotes can break it, so pass a file.
