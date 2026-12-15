@@ -2,22 +2,36 @@
 
 **English** | [한국어](README_ko.md)
 
-A short Claude Code skill that helps Claude decide how to create other agents in Orca: where to run them, which model to use, and how much effort to set.
+Two short Claude Code skills for working with agents in Orca. Install one or both.
 
-It contains tips, not strict rules. Your project's `CLAUDE.md` and role documents always take priority.
+| Skill | What it helps with |
+|---|---|
+| [`orca-agent-tips`](skills/orca-agent-tips/SKILL.md) | Creating agents: when, where, and with which model and effort |
+| [`orca-team-tips`](skills/orca-team-tips/SKILL.md) | Running several agents as a team: shared work, messages, checks, and handoffs |
+
+If you already have your own way of running a team, install only `orca-agent-tips`.
+
+They contain tips, not strict rules. Your project's `CLAUDE.md` and role documents always take priority.
 
 ## Why
 
-This skill helps Claude create agents clearly and efficiently: only when they are needed, in the right place, and with a model and effort level that fit the work.
+These skills help Claude create agents clearly and efficiently: only when they are needed, in the right place, and with a model and effort level that fit the work. They also help those agents work together.
 
-## What it covers
+## What they cover
 
-- Setting the model and effort every time
+**`orca-agent-tips`**
+
 - Creating agents by position, not by task, and reusing them
 - Choosing between three ways to run an agent
-- The strengths of Opus 5.5 and Fable 5.2, by kind of work
-- Writing a short, clear brief
-- Common mistakes
+- Choosing a model and effort level by kind of work
+- Writing a clear brief, with an example
+
+**`orca-team-tips`**
+
+- Dividing files and agreeing on shared APIs
+- Bringing an idle agent up to date
+- Messages, languages, and long results
+- Checking finished work and handing over
 
 ### Three ways to run an agent
 
@@ -29,30 +43,37 @@ This skill helps Claude create agents clearly and efficiently: only when they ar
 
 ## Install
 
-You need Claude Code and Orca. The skill refers to Orca's `orca-cli` and `orchestration` skills for exact commands, so install those too.
+You need Claude Code and Orca. The skills refer to Orca's `orca-cli` and `orchestration` skills for exact commands, so install those too.
 
 **Windows (PowerShell)**
 
 ```powershell
-git clone https://github.com/Michael3252/orca-agent-tips.git "$HOME\.claude\skills\orca-agent-tips"
+git clone https://github.com/Michael3252/orca-agent-tips.git
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse -Force orca-agent-tips\skills\* "$HOME\.claude\skills\"
 ```
 
 **macOS / Linux**
 
 ```bash
-git clone https://github.com/Michael3252/orca-agent-tips.git ~/.claude/skills/orca-agent-tips
+git clone https://github.com/Michael3252/orca-agent-tips.git
+mkdir -p ~/.claude/skills
+cp -r orca-agent-tips/skills/* ~/.claude/skills/
 ```
 
-This makes the skill available in all your projects. To use it in one project only, put the folder in that project's `.claude/skills/` instead.
+These commands install both skills for all your projects. To install only one, copy just that folder from `skills/`. To use them in one project only, copy into that project's `.claude/skills/` instead.
 
-If Claude doesn't see the skill, start a new session.
+To update, run `git pull` in the cloned folder and copy again.
+
+If Claude doesn't see the skills, start a new session.
 
 ## Use
 
-Claude can load the skill by itself when it is about to create an agent. You can also call it directly:
+Claude can load the skills by itself when they fit the work. You can also call them directly:
 
 ```text
 /orca-agent-tips
+/orca-team-tips
 ```
 
 A skill is guidance, so Claude may not always load or follow it. If you need a firm default for subagent models, set it in your Claude Code settings as well.
@@ -61,17 +82,26 @@ A skill is guidance, so Claude may not always load or follow it. If you need a f
 
 - **Claude only.** The model names, effort levels, and strengths do not apply to Codex, Gemini, or other agents.
 - **Checked in December 2026** for Opus 5.5 and Fable 5.2. Check again when new models come out.
-- **Mixed evidence.** The table of work types gives a source where one was found, and says "Suggestion only" where none was. Some scores are Anthropic's own reports.
-- **Not benchmarked.** We have not measured how much this skill changes token use or quality.
+- **Mixed evidence.** [`model-evidence.md`](skills/orca-agent-tips/references/model-evidence.md) gives a source where one was found, and says "Suggestion only" where none was. Some scores are Anthropic's own reports.
+- **Not benchmarked.** We have not measured how much these skills change token use or quality.
 
 ## Files
 
-| File | Contents |
-|---|---|
-| [`SKILL.md`](SKILL.md) | The skill, with its sources |
-| `README.md` | This page |
-| [`README_ko.md`](README_ko.md) | This page in Korean |
-| [`LICENSE`](LICENSE) | MIT License |
+```text
+orca-agent-tips/
+├── skills/
+│   ├── orca-agent-tips/
+│   │   ├── SKILL.md
+│   │   └── references/model-evidence.md
+│   └── orca-team-tips/
+│       ├── SKILL.md
+│       └── references/teamwork-evidence.md
+├── README.md
+├── README_ko.md
+└── LICENSE
+```
+
+The `references` files hold the evidence, limits, and sources.
 
 ## Contributing
 
