@@ -5,7 +5,7 @@ description: Guides how to create, reuse, and close Claude agents in Orca. Cover
 
 # Orca Agent Tips for Claude
 
-These tips are for Claude models in Claude Code and Orca. The project's CLAUDE.md and role documents take priority.
+These are tips for Claude models in Claude Code and Orca, not strict rules. Adapt them to the work. The project's CLAUDE.md and role documents take priority.
 For exact commands, use the `orca-cli` and `orchestration` skills. For running several agents as a team, see the `orca-team-tips` skill if it is installed.
 
 ## Before you create an agent
@@ -52,6 +52,8 @@ Set both every time. A session subagent usually inherits its parent's settings w
 - **Opus** is the default for most work.
 - **Fable** is for problems that are unclear or very long, and for demanding 3D design. Its API price is about twice that of Opus, so "this work is important" is not enough of a reason.
 
+These are suggested starting points, not rules. Choose differently when the work, the budget, or the user's preference calls for it.
+
 | Work | Start with |
 |---|---|
 | Searching, simple cleanup | Opus `low` |
@@ -62,7 +64,7 @@ Set both every time. A session subagent usually inherits its parent's settings w
 | 3D lead, hard shapes, final 3D check | Fable `high` |
 
 - If the result falls short, go up one level at a time.
-- Ask the user before starting a new Fable agent or using `max`, because both can raise the cost sharply.
+- Unless the user has already agreed, ask before starting a new Fable agent or using `max`, because both can raise the cost sharply.
 
 For the sources and limits behind this table, or for 3D work, read [references/model-evidence.md](references/model-evidence.md).
 
