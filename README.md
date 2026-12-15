@@ -1,4 +1,4 @@
-# Orca Agent Tips for Claude
+# Orca Agent Skills for Claude
 
 **English** | [한국어](README_ko.md)
 
@@ -24,7 +24,7 @@ These skills help Claude create agents clearly and efficiently: only when they a
 - Creating agents by position, not by task, and reusing them
 - Choosing between three ways to run an agent
 - Choosing a model and effort level by kind of work
-- Writing a clear brief, with an example
+- Writing the prompt: one template for the position, one for each task
 
 **`orca-team-tips`**
 
@@ -48,17 +48,17 @@ You need Claude Code and Orca. The skills refer to Orca's `orca-cli` and `orches
 **Windows (PowerShell)**
 
 ```powershell
-git clone https://github.com/Michael3252/orca-agent-tips.git
+git clone https://github.com/Michael3252/orca-agent-skills.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse -Force orca-agent-tips\skills\* "$HOME\.claude\skills\"
+Copy-Item -Recurse -Force orca-agent-skills\skills\* "$HOME\.claude\skills\"
 ```
 
 **macOS / Linux**
 
 ```bash
-git clone https://github.com/Michael3252/orca-agent-tips.git
+git clone https://github.com/Michael3252/orca-agent-skills.git
 mkdir -p ~/.claude/skills
-cp -r orca-agent-tips/skills/* ~/.claude/skills/
+cp -r orca-agent-skills/skills/* ~/.claude/skills/
 ```
 
 These commands install both skills for all your projects. To install only one, copy just that folder from `skills/`. To use them in one project only, copy into that project's `.claude/skills/` instead.
@@ -88,7 +88,7 @@ A skill is guidance, so Claude may not always load or follow it. If you need a f
 ## Files
 
 ```text
-orca-agent-tips/
+orca-agent-skills/
 ├── skills/
 │   ├── orca-agent-tips/
 │   │   ├── SKILL.md

@@ -1,6 +1,6 @@
 ---
 name: orca-agent-tips
-description: Guides how to create, reuse, and close Claude agents in Orca. Covers positions, worktrees, session subagents, model and effort choice, and briefs. Use before starting an Orca agent or worker, calling a session subagent (Agent tool), choosing a model or effort level for another agent, or cleaning up idle agents.
+description: Guides how to create, reuse, and close Claude agents in Orca. Covers positions, worktrees, session subagents, model and effort choice, and how to write the prompt. Use before starting an Orca agent or worker, calling a session subagent (Agent tool), choosing a model or effort level for another agent, or cleaning up idle agents.
 ---
 
 # Orca Agent Tips for Claude
@@ -14,14 +14,14 @@ For exact commands, use the `orca-cli` and `orchestration` skills. For running s
 - [ ] No existing position already owns this work
 - [ ] The place is chosen: new worktree, same worktree, or session subagent
 - [ ] Model and effort are both set
-- [ ] The brief has a goal, background, files, "done" conditions, and a report format
+- [ ] The prompt covers the position (role, limits, what to read) and the task (goal, background, files, "done" conditions, report)
 
 ## 1. Hire for positions, not tasks
 
 Create an agent for a lasting area of work, such as "server" or "editor", not for a single ticket. It already knows the area, and finished agents do not pile up.
 
 - Give new work to the agent that already owns that area.
-- Name agents by position. Put task IDs in branches and briefs.
+- Name agents by position. Put task IDs in branches and prompts.
 - Give each position one task at a time, and queue the rest.
 - Start each new task on a fresh branch from the latest main, unless it continues unmerged work.
 - Add a position only when the work will keep coming or has to run in parallel. Every extra agent costs tokens.
@@ -66,26 +66,39 @@ Set both every time. A session subagent usually inherits its parent's settings w
 
 For the sources and limits behind this table, or for 3D work, read [references/model-evidence.md](references/model-evidence.md).
 
-## 4. Write a clear brief
+## 4. Write the prompt
 
-- Give the background. The other agent has not seen your conversation.
-- Set clear boundaries, so two agents do not do the same work.
-- Say what "done" means in a way that can be checked.
-- For a review, leave out your own conclusion, so the reviewer can reach its own.
+The new agent has not seen your conversation. Write down what you know and it does not.
 
-### Example brief
+**When you create the agent: the position**
 
 ```text
-Goal: Add a search box to the order list.
-Background: Users cannot find old orders. The API already supports `?q=`.
-Files: Only `src/orders/`. Another agent is editing `src/auth/`.
+Role: You own the server: login, API, and database.
+Do not change: Anything in `web/`. The editor agent owns it.
+Read first: CLAUDE.md, docs/api.md
+Report to: The PM, when a task is done or you are blocked.
+```
+
+**Each time you give it work: the task**
+
+```text
+Goal: Add search to the order API.
+Background: Users cannot find old orders.
+Files: Only `server/orders/`.
 Done when: Searching by order number works, and all tests pass.
 Report: What changed, the test results, and anything left undone.
 ```
+
+For the first task, or for a one-off agent, send both together. After you replace a session, send the position again.
+
+- Describe what the role owns, not how talented it is. "You own the server" helps more than "You are a world-class engineer".
+- Explain why when a rule is not obvious. The agent can then handle cases you did not list.
+- Point to existing documents instead of copying them.
+- For a review, leave out your own conclusion, so the reviewer can reach its own.
 
 ## 5. Common mistakes
 
 - Creating a new agent for every ticket, then leaving finished agents open.
 - Giving the same file to two agents.
 - Telling an agent in a new worktree to read files that are not committed yet.
-- Putting a long brief directly on the command line. Quotes can break it, so pass a file.
+- Putting a long prompt directly on the command line. Quotes can break it, so pass a file.

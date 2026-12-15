@@ -1,4 +1,4 @@
-# Orca Agent Tips for Claude
+# Orca Agent Skills for Claude
 
 [English](README.md) | **한국어**
 
@@ -24,7 +24,7 @@ Claude가 에이전트를 명확하고 효율적으로 만들도록 돕기 위�
 - 작업이 아니라 포지션 단위로 에이전트를 만들고 다시 쓰기
 - 에이전트를 실행하는 세 가지 방식 중에서 고르기
 - 작업에 맞는 모델과 노력 정도 고르기
-- 예시와 함께 분명하게 지시하기
+- 프롬프트 쓰기: 포지션을 정하는 양식과 작업을 맡기는 양식
 
 **`orca-team-tips`**
 
@@ -48,17 +48,17 @@ Claude Code와 Orca가 필요합니다. 정확한 명령어는 Orca의 `orca-cli
 **Windows (PowerShell)**
 
 ```powershell
-git clone https://github.com/Michael3252/orca-agent-tips.git
+git clone https://github.com/Michael3252/orca-agent-skills.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse -Force orca-agent-tips\skills\* "$HOME\.claude\skills\"
+Copy-Item -Recurse -Force orca-agent-skills\skills\* "$HOME\.claude\skills\"
 ```
 
 **macOS / Linux**
 
 ```bash
-git clone https://github.com/Michael3252/orca-agent-tips.git
+git clone https://github.com/Michael3252/orca-agent-skills.git
 mkdir -p ~/.claude/skills
-cp -r orca-agent-tips/skills/* ~/.claude/skills/
+cp -r orca-agent-skills/skills/* ~/.claude/skills/
 ```
 
 이 명령은 두 스킬을 모든 프로젝트에서 쓸 수 있게 설치합니다. 하나만 설치하려면 `skills/`에서 그 폴더만 복사하세요. 한 프로젝트에서만 쓰려면 그 프로젝트의 `.claude/skills/`에 복사하세요.
@@ -88,7 +88,7 @@ Claude가 스킬을 찾지 못하면 새 세션을 시작해 보세요.
 ## 파일
 
 ```text
-orca-agent-tips/
+orca-agent-skills/
 ├── skills/
 │   ├── orca-agent-tips/
 │   │   ├── SKILL.md
