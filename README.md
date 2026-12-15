@@ -8,9 +8,7 @@ It contains tips, not strict rules. Your project's `CLAUDE.md` and role document
 
 ## Why
 
-A session subagent usually inherits its parent's model and effort when you don't set them. In one of our projects, 12 of the subagents called by a Fable `xhigh` session also ran on Fable `xhigh`. Those 12 produced more than 1.1 million output tokens in four days.
-
-This skill reminds Claude to choose these settings on purpose.
+This skill helps Claude create agents clearly and efficiently: only when they are needed, in the right place, and with a model and effort level that fit the work.
 
 ## What it covers
 
